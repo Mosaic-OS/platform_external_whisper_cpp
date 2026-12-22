@@ -13,8 +13,11 @@ genrule {
     name: "whisper_ggml_version_header",
     srcs: ["ggml/src/ggml-version.h.in"],
     out: ["ggml-version.h"],
-    cmd: "sed -e 's/@GGML_VERSION@/0.25.1/g' " +
-        "-e 's/@GGML_BUILD_COMMIT@/60c0be6/g' $(in) > $(out)",
+    cmd: "sed -e 's/@GGML_VERSION@/1.2.0/g' " +
+        "-e 's/@GGML_VERSION_MAJOR@/1/g' " +
+        "-e 's/@GGML_VERSION_MINOR@/2/g' " +
+        "-e 's/@GGML_VERSION_PATCH@/0/g' " +
+        "-e 's/@GGML_BUILD_COMMIT@/c331e9c/g' $(in) > $(out)",
 }
 
 cc_defaults {
@@ -32,8 +35,8 @@ cc_defaults {
         "-DGGML_USE_CPU",
         "-DGGML_USE_CPU_REPACK",
         "-DGGML_SCHED_MAX_COPIES=1",
-        "-DWHISPER_VERSION=\"1.9.4-dev\"",
-        "-DPARAKEET_VERSION=\"1.9.4-dev\"",
+        "-DWHISPER_VERSION=\"1.9.6-dev\"",
+        "-DPARAKEET_VERSION=\"1.9.6-dev\"",
         "-fvisibility=hidden",
         "-ffunction-sections",
         "-fdata-sections",
@@ -125,6 +128,7 @@ cc_library_static {
         "ggml/src/ggml-cpu/*.cpp",
         "ggml/src/ggml-cpu/arch/arm/*.cpp",
         "ggml/src/ggml-cpu/amx/*.cpp",
+        "ggml/src/ggml-cpu/tiled/*.cpp",
         "src/*.cpp",
         "src/aneforge/whisper-aneforge.cpp",
     ],
@@ -164,6 +168,7 @@ cc_library_static {
         "ggml/src/ggml-cpu/*.cpp",
         "ggml/src/ggml-cpu/arch/arm/*.cpp",
         "ggml/src/ggml-cpu/amx/*.cpp",
+        "ggml/src/ggml-cpu/tiled/*.cpp",
         "src/*.cpp",
         "src/aneforge/whisper-aneforge.cpp",
     ],
